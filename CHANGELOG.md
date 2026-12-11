@@ -4,6 +4,17 @@ Notable changes per released version of the packages of this repository, `Eshava
 `Eshava.Storm.Linq`, newest first. Versions before `Eshava.Storm` 1.0.42 and `Eshava.Storm.Linq` 1.0.15
 are not documented here — the Git history is the source for those.
 
+## Eshava.Storm 1.1.1
+
+### Security
+
+* **`Microsoft.Data.SqlClient` 7.1.2**, up from 7.0.0. 7.0.0 has no `net10.0` dependency group, so a `net10.0`
+  project took its `net9.0` one and with it `System.Security.Cryptography.Pkcs` and `Microsoft.Bcl.Cryptography`
+  9.0.13 — affected by CVE-2026-84008 and CVE-2026-70162. 7.1.2 brings 9.0.21, the patched line, and the patched
+  8.0 line for `net8.0`. Nothing else in Storm changes.
+* **`System.Text.Json` 10.0.16 for `netstandard2.0`**, where SqlClient brings 10.0.3 — affected by
+  CVE-2026-128145. The other frameworks take it from the runtime, which needs the matching .NET update.
+
 ## Eshava.Storm.Linq 1.1.0
 
 ### Added

@@ -26,8 +26,16 @@
   </ItemGroup>
 
   <ItemGroup>
-		<PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.0" />
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
     <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
+  </ItemGroup>
+
+  <!--
+    Microsoft.Data.SqlClient brings System.Text.Json 10.0.3 for netstandard2.0 only, affected by CVE-2026-128145 (fixed in
+    10.0.16). The newer frameworks take it from the runtime. Remove once SqlClient brings a fixed version itself.
+  -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
 </Project>
